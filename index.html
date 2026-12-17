@@ -3,37 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pariganaca.lk — Sri Lanka's #1 Phone and Laptop Marketplace</title>
+  <title>Pariganaca.lk — Sri Lanka Online Marketplace</title>
   <style>
     :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #ccfbf1;
-      --accent: #f59e0b;
-      --accent-dark: #d97706;
-      --accent-bg: #fffbeb;
+      --primary: #2678d9;
+      --primary-dark: #1763b6;
+      --primary-light: #dff5ff;
+      --accent: #00bfee;
+      --accent-dark: #009dca;
+      --accent-bg: #eaf8ff;
       --danger: #dc2626;
-      --success: #16a34a;
+      --success: #00a9d4;
       --wa: #16a34a;
       --wa-dark: #15803d;
-      --bg: #f1f5f9;
+      --bg: #f4faff;
       --card: #ffffff;
-      --text: #0f172a;
+      --text: #25364a;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: #dceaf5;
+      --header-bg: #ffffff;
+      --header-text: #25364a;
+      --soft: #eaf8ff;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; transition: background .2s, color .2s; }
 
     /* Navbar */
     header {
-      background: linear-gradient(135deg, #0f766e, #0d9488);
-      color: #fff;
+      background: var(--header-bg);
+      color: var(--header-text);
       padding: 12px 20px;
       position: sticky;
       top: 0;
       z-index: 60;
-      box-shadow: 0 3px 12px rgba(15, 118, 110, 0.25);
+      box-shadow: 0 3px 16px rgba(37, 86, 130, 0.08); border-bottom: 1px solid var(--border);
     }
     .nav-wrap {
       max-width: 1200px;
@@ -45,7 +48,7 @@
       gap: 10px;
     }
     .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
-    .logo span { color: #fde68a; }
+    .logo span { color: var(--accent); }
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .btn {
@@ -67,9 +70,9 @@
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-wa { background: var(--wa); color: #fff; }
     .btn-wa:hover { background: var(--wa-dark); }
-    .btn-ghost { background: rgba(255,255,255,0.15); color: #fff; }
-    .btn-ghost:hover { background: rgba(255,255,255,0.28); }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-ghost { background: var(--soft); color: var(--primary); }
+    .btn-ghost:hover { background: var(--primary-light); }
+    .btn-outline { background: var(--card); border: 1px solid var(--border); color: var(--text); }
     .btn-outline:hover { background: #f8fafc; }
     .btn-danger { background: #fee2e2; color: var(--danger); }
     .btn-danger:hover { background: var(--danger); color: #fff; }
@@ -124,7 +127,7 @@
     .avatar-btn::after {
       content: ""; position: absolute; right: -2px; bottom: -2px;
       width: 12px; height: 12px; border-radius: 50%;
-      background: #22c55e; border: 2px solid #fff;
+      background: #00bfee; border: 2px solid #fff;
     }
     .profile-menu {
       display: none; position: absolute; right: 0; top: 46px;
@@ -143,8 +146,8 @@
     .avatar-xl { width: 72px; height: 72px; font-size: 1.9rem; }
     .account-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
     .account-top { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
-    .online-badge { display: inline-flex; align-items: center; gap: 6px; background: #dcfce7; color: #166534; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-top: 4px; }
-    .online-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+    .online-badge { display: inline-flex; align-items: center; gap: 6px; background: #e0f7ff; color: #12618a; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-top: 4px; }
+    .online-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #00bfee; }
     .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     .detail-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
     .detail-item .k { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
@@ -161,6 +164,26 @@
     .cat-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
     .container { max-width: 1200px; margin: 20px auto; padding: 0 16px; }
+    .home-search { display:flex; gap:0; margin: 8px 0 22px; max-width:850px; margin-left:auto; margin-right:auto; background:var(--card); border:1px solid #cbd8e5; border-radius:13px; padding:5px; box-shadow:0 4px 16px rgba(37,54,74,.06); }
+    .home-search input { min-width:0; flex:1; padding:14px 16px; border:0; outline:0; background:transparent; font-size:1rem; color:var(--text); }
+    .search-icon-btn { width:48px; height:46px; border:0; border-radius:9px; background:#25364a; color:#fff; display:grid; place-items:center; cursor:pointer; font-size:1.15rem; flex:0 0 auto; }
+    .search-icon-btn:hover { background:#172536; }
+    .category-heading { font-size:1.08rem; font-weight:800; margin: 0 0 12px; }
+    .category-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:20px; }
+    .category-card { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:14px; padding:20px 12px; cursor:pointer; text-align:center; font-weight:800; min-height:112px; transition:.18s; }
+    .category-card .category-icon { display:block; font-size:1.8rem; margin-bottom:7px; }
+    .category-card:hover,.category-card.active { border-color:var(--accent); box-shadow:0 5px 18px rgba(0,191,238,.12); transform:translateY(-1px); }
+    .category-card.active { background:var(--soft); }
+    .filter-toggle-row { display:flex; justify-content:flex-end; margin: 0 0 10px; }
+    .filters { display:none; }
+    .filters.open { display:block; }
+    .theme-toggle { border:1px solid var(--border); background:var(--soft); color:var(--primary); border-radius:9px; padding:8px 10px; cursor:pointer; font-weight:700; }
+    body.dark-mode { --bg:#172536; --card:#203247; --text:#edf6ff; --muted:#b5c5d8; --border:#344b63; --header-bg:#1d3045; --header-text:#edf6ff; --soft:#263f58; --primary:#49a5ff; --primary-dark:#2586e6; --primary-light:#294d70; --accent:#27c9f2; --accent-dark:#00a9d4; --accent-bg:#263f58; }
+    body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background:#172536; color:var(--text); border-color:var(--border); }
+    body.dark-mode .account-card, body.dark-mode .table-wrap, body.dark-mode .profile-menu, body.dark-mode .cat-tab, body.dark-mode .chip, body.dark-mode .detail-item { background:var(--card); color:var(--text); border-color:var(--border); }
+    body.dark-mode .profile-menu button { color:var(--text); }
+    body.dark-mode .pm-head { background:var(--soft); }
+    @media(max-width:650px){ .category-grid{grid-template-columns:1fr;} .category-card{min-height:76px; display:flex; align-items:center; justify-content:center; gap:12px;} .category-card .category-icon{margin:0;} }
 
     /* Quick Brand Chips */
     .brand-bar {
@@ -226,7 +249,7 @@
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+      box-shadow: 0 0 0 3px rgba(0, 191, 239, 0.16);
     }
 
     /* Section Headers */
@@ -449,21 +472,69 @@
     .error-msg { color: var(--danger); font-size: 0.84rem; margin-top: 4px; font-weight: 600; }
     .auth-switch { margin-top: 12px; font-size: 0.86rem; text-align: center; color: var(--muted); }
     .auth-switch a { color: var(--primary); font-weight: 700; cursor: pointer; text-decoration: underline; }
+
+    /* Refined two-row header */
+    .site-header { padding: 13px 22px 0; }
+    .site-header .nav-wrap { display:block; max-width:1200px; }
+    .header-top-row { display:flex; align-items:flex-start; justify-content:space-between; gap:22px; min-height:76px; }
+    .header-top-row .logo { padding-top:7px; }
+    .header-account-area { display:flex; flex-direction:column; align-items:flex-end; gap:9px; min-width:240px; }
+    .header-account-row { display:flex; align-items:center; justify-content:flex-end; gap:10px; }
+    .auth-buttons-wrap { display:inline-flex; align-items:center; justify-content:flex-end; gap:8px; }
+    .auth-buttons-wrap .btn { min-width:86px; justify-content:center; }
+    .auth-buttons-wrap .btn-ghost { background:#fff; border:1px solid #d7e0e9; color:#25364a; }
+    .auth-buttons-wrap .btn-outline { background:#25364a; border:1px solid #25364a; color:#fff; }
+    .auth-buttons-wrap .btn-outline:hover { background:#172536; }
+    .btn-post-ad { min-width:150px; justify-content:center; background:#25364a; color:#fff; border:1px solid #25364a; padding:9px 18px; }
+    .btn-post-ad:hover { background:#172536; }
+    .header-bottom-row { display:flex; align-items:center; justify-content:space-between; min-height:49px; border-top:1px solid var(--border); }
+    .header-nav-left { display:flex; align-items:center; gap:8px; }
+    .nav-link { border:0; background:transparent; color:#526477; font-size:.9rem; font-weight:650; padding:11px 13px; border-radius:8px 8px 0 0; cursor:pointer; }
+    .nav-link:hover,.nav-link.active { color:#1677b8; background:#eef8fd; }
+    .saved-nav-link { display:inline-flex; align-items:center; gap:7px; }
+    .saved-count { display:inline-flex; min-width:20px; height:20px; align-items:center; justify-content:center; border-radius:99px; background:#edf2f7; color:#435466; font-size:.72rem; padding:0 5px; }
+    .theme-toggle { border:1px solid var(--border); border-radius:8px; background:var(--card); color:var(--text); padding:8px 10px; font-size:.78rem; font-weight:650; cursor:pointer; }
+    @media(max-width:650px) {
+      .site-header { padding:10px 12px 0; }
+      .header-top-row { min-height:unset; align-items:center; gap:8px; }
+      .header-top-row .logo { font-size:1.1rem; padding-top:0; }
+      .header-account-area { min-width:0; gap:7px; }
+      .header-account-row { gap:5px; }
+      .auth-buttons-wrap { gap:5px; }
+      .auth-buttons-wrap .btn { min-width:0; padding:7px 9px; font-size:.76rem; }
+      .theme-toggle { padding:7px 8px; font-size:.72rem; }
+      .btn-post-ad { min-width:112px; padding:7px 12px; font-size:.8rem; }
+      .header-bottom-row { min-height:43px; }
+      .nav-link { padding:10px 9px; font-size:.8rem; }
+    }
+    @media(max-width:390px) { .header-top-row .logo { font-size:1rem; } .theme-toggle { font-size:0; } .theme-toggle::first-letter { font-size:.8rem; } }
+    .payment-status { display:inline-block; padding:3px 8px; border-radius:20px; font-size:.75rem; font-weight:700; background:#fff7ed; color:#9a3412; }
+    .payment-status.approved { background:#dcfce7; color:#166534; }
+    .payment-status.rejected { background:#fee2e2; color:#991b1b; }
+
   </style>
 </head>
 <body>
 
-<header>
+<header class="site-header">
   <div class="nav-wrap">
-    <div class="logo" onclick="switchView('home')">📱 Pariganaca<span>.lk</span></div>
-    <div class="nav-actions">
-      <button class="btn btn-ghost" onclick="switchView('home')">All Ads</button>
-      <button class="btn btn-ghost" onclick="switchView('favorites')">❤️ Saved (<span id="favCount">0</span>)</button>
-      <button class="btn btn-ghost" onclick="switchView('myads')">My Ads</button>
-      <button class="btn btn-ghost" onclick="switchView('admin')">Admin</button>
-      <span id="authButtonsWrap" style="display:inline-flex; gap:6px; align-items:center;"></span>
-      <button class="btn btn-accent" onclick="openPostModal()">+ Post New Ad</button>
+    <div class="header-top-row">
+      <div class="logo" onclick="switchView('home')" aria-label="Pariganaca.lk home">📱 Pariganaca<span>.lk</span></div>
+      <div class="header-account-area">
+        <div class="header-account-row">
+          <button class="theme-toggle" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Switch color theme">🌙 Dark</button>
+          <span id="authButtonsWrap" class="auth-buttons-wrap"></span>
+        </div>
+        <button class="btn btn-post-ad" onclick="openPostModal()"><span aria-hidden="true">＋</span> Post Ad</button>
+      </div>
     </div>
+    <nav class="header-bottom-row" aria-label="Main navigation">
+      <div class="header-nav-left">
+        <button class="nav-link active" data-view="home" onclick="switchView('home')">All Ads</button>
+        <button class="nav-link" data-view="myads" onclick="switchView('myads')">My Ads</button>
+      </div>
+      <button class="nav-link saved-nav-link" data-view="favorites" onclick="switchView('favorites')"><span aria-hidden="true">♡</span> Saved Ads <span class="saved-count" id="favCount">0</span></button>
+    </nav>
   </div>
 </header>
 
@@ -471,38 +542,42 @@
 
   <!-- HOME VIEW -->
   <div id="view-home" class="view-section active">
-    <div class="cat-tabs" id="catTabs">
-      <button class="cat-tab active" data-cat="all" onclick="setCategory('all')">🛒 All Ads</button>
-      <button class="cat-tab" data-cat="phone" onclick="setCategory('phone')">📱 Phones &amp; Tablets</button>
-      <button class="cat-tab" data-cat="laptop" onclick="setCategory('laptop')">💻 Laptops</button>
+    <div class="home-search">
+      <input type="text" id="searchInput" placeholder="Find What You Need…" oninput="renderAds()" aria-label="Find What You Need" />
+      <button class="search-icon-btn" type="button" onclick="renderAds()" aria-label="Search" title="Search">⌕</button>
     </div>
 
+    <div class="category-heading">Choose a Category</div>
+    <div class="category-grid" id="categoryGrid">
+      <button class="category-card" data-cat="phone" onclick="selectHomeCategory('phone')"><span class="category-icon">📱</span>Phones &amp; Tablets</button>
+      <button class="category-card" data-cat="laptop" onclick="selectHomeCategory('laptop')"><span class="category-icon">💻</span>Laptops</button>
+      <button class="category-card" data-cat="electronics" onclick="selectHomeCategory('electronics')"><span class="category-icon">🎧</span>Electronics &amp; Accessories</button>
+    </div>
+    <div class="filter-toggle-row">
+      <button class="btn btn-outline" id="filterToggle" type="button" onclick="toggleFilters()">⚙ Filters</button>
+    </div>
     <div class="brand-bar" id="brandChips"></div>
 
-    <div class="filters">
+    <div class="filters" id="filtersPanel">
       <div class="filter-row-1">
-        <input type="text" id="searchInput" placeholder="Search by model (e.g. HONOR X9b, iPhone 15, Dell XPS)..." oninput="renderAds()" />
-        <select id="brandFilter" onchange="renderAds()">
-          <option value="">All Brands</option>
-        </select>
-        <select id="cityFilter" onchange="renderAds()">
-          <option value="">All Districts</option>
-        </select>
+        <select id="productTypeFilter" onchange="renderAds()" style="display:none"><option value="">All Product Types</option><option>Headphones</option><option>Smartwatches</option><option>Televisions</option><option>Cameras</option><option>Speakers</option><option>Gaming Accessories</option><option>Computer Accessories</option><option>Other Electronics</option></select>
+        <select id="brandFilter" onchange="renderAds()"><option value="">All Brands</option></select>
+        <select id="cityFilter" onchange="renderAds()"><option value="">All Districts</option></select>
         <select id="conditionFilter" onchange="renderAds()">
           <option value="">Any Condition</option>
           <option value="Brand New">Brand New</option>
           <option value="Used">Used</option>
           <option value="Refurbished">Refurbished</option>
         </select>
-      </div>
-      <div class="filter-row-2">
-        <input type="number" id="minPriceFilter" placeholder="Min Price (Rs.)" min="0" oninput="renderAds()" />
-        <input type="number" id="maxPriceFilter" placeholder="Max Price (Rs.)" min="0" oninput="renderAds()" />
         <select id="sortFilter" onchange="renderAds()">
           <option value="newest">Sort: Newest First</option>
           <option value="price_asc">Price: Low to High</option>
           <option value="price_desc">Price: High to Low</option>
         </select>
+      </div>
+      <div class="filter-row-2">
+        <input type="number" id="minPriceFilter" placeholder="Min Price (Rs.)" min="0" oninput="renderAds()" />
+        <input type="number" id="maxPriceFilter" placeholder="Max Price (Rs.)" min="0" oninput="renderAds()" />
         <button class="btn btn-outline" onclick="resetFilters()">Reset Filters</button>
       </div>
     </div>
@@ -572,7 +647,20 @@
       <div class="section-title">🛡️ Admin Control Panel</div>
       <button class="btn btn-outline btn-sm" onclick="resetDemoData()">Reset Demo Data</button>
     </div>
+    <div class="hint" style="margin:8px 0 12px;padding:10px;border:1px solid #f3d28b;border-radius:8px;background:#fff9e9;color:#805b12;">Prototype notice: these admin controls and records are stored in this browser only. Do not use this version for real payments or public admin access until Supabase database, Storage and secure Row Level Security are configured.</div>
     <div class="stats-row" id="adminStats"></div>
+    <section class="account-card" style="margin-top:16px;">
+      <h3 style="margin-bottom:12px;">Payment Settings</h3>
+      <div class="hint" style="margin-bottom:12px;">Update the bank account and WhatsApp contact shown to sellers. These settings are stored in this browser in this prototype; production-wide settings require the Supabase setup.</div>
+      <div class="row-2"><div class="form-group"><label>Bank Name</label><input id="bankNameSetting" placeholder="Bank of Ceylon" /></div><div class="form-group"><label>Account Holder Name</label><input id="bankHolderSetting" placeholder="Account holder name" /></div></div>
+      <div class="row-2"><div class="form-group"><label>Account Number</label><input id="bankAccountSetting" placeholder="Bank account number" /></div><div class="form-group"><label>Branch</label><input id="bankBranchSetting" placeholder="Branch name" /></div></div>
+      <div class="form-group"><label>Payment Help WhatsApp Number</label><input id="paymentWhatsAppSetting" placeholder="947XXXXXXXX" /></div>
+      <button class="btn btn-primary" onclick="savePaymentSettings()">Save Payment Settings</button>
+    </section>
+    <section class="account-card">
+      <h3 style="margin-bottom:12px;">Top Ad Payment Requests</h3>
+      <div id="paymentRequestsList"><p class="hint">No payment requests yet.</p></div>
+    </section>
     <div class="table-wrap">
       <table>
         <thead>
@@ -608,13 +696,15 @@
         <select id="postCategory" onchange="updatePostCategoryUI()" required>
           <option value="phone">Phones &amp; Tablets</option>
           <option value="laptop">Laptops</option>
+          <option value="electronics">Electronics &amp; Accessories</option>
         </select>
       </div>
 
       <div class="row-2">
         <div class="form-group">
           <label>Brand *</label>
-          <select id="postBrand" required></select>
+          <input type="text" id="postBrand" list="postBrandSuggestions" placeholder="Search or enter a brand" autocomplete="off" required />
+          <datalist id="postBrandSuggestions"></datalist>
         </div>
         <div class="form-group">
           <label>District *</label>
@@ -627,9 +717,20 @@
         <input type="text" id="postTitle" placeholder="e.g. HONOR 200 Pro 5G" required />
       </div>
 
+      <div class="form-group" id="postProductTypeGroup" style="display:none;">
+        <label>Product Type *</label>
+        <select id="postProductType"><option value="">Select product type</option><option>Headphones</option><option>Smartwatches</option><option>Televisions</option><option>Cameras</option><option>Speakers</option><option>Gaming Accessories</option><option>Computer Accessories</option><option>Other Electronics</option></select>
+      </div>
       <div class="form-group" id="postProcGroup" style="display:none;">
         <label>Processor *</label>
         <input type="text" id="postProcessor" placeholder="e.g. Intel Core i5 12th Gen or Apple M2" />
+      </div>
+      <div class="form-group" id="postGraphicsGroup" style="display:none;">
+        <label>Graphics Card</label><input type="text" id="postGraphics" placeholder="e.g. NVIDIA RTX 4060 / Integrated Graphics" />
+      </div>
+      <div class="form-group" id="postElectronicsSpecGroup" style="display:none;">
+        <label>Product Specifications</label><input type="text" id="postElectronicsSpecs" placeholder="e.g. 55-inch 4K UHD / Bluetooth 5.3 / Wireless" />
+        <div class="hint">Add relevant details such as screen size, resolution, connectivity or compatibility.</div>
       </div>
 
       <div class="row-2">
@@ -701,26 +802,34 @@
       </div>
 
       <div class="form-group">
-        <label id="photoInputLabel">Upload Photos (Maximum 5)</label>
-        <input type="file" id="postPhotos" accept="image/*" multiple onchange="handlePhotoSelect(event)" />
+        <label id="photoInputLabel">Upload Photos (Maximum 4)</label>
+        <div class="hint">Maximum 4 photos. Each original photo can be up to 5 MB; each image is automatically compressed to 2 MB or less before preview.</div>
+        <input type="file" id="postPhotos" accept="image/jpeg,image/png,image/webp" multiple onchange="handlePhotoSelect(event)" />
         <div id="photoError" class="error-msg"></div>
         <div id="photoPreview" class="preview-strip"></div>
       </div>
 
-      <label class="boost-card" for="postBoost">
-        <input type="checkbox" id="postBoost" />
-        <div>
-          <strong>🔥 Pin your ad to the top of every page — Rs. 200 for 7 days</strong>
-          <div style="font-size:0.82rem; color:#78350f; margin-top:2px;">
-            Your ad will stay pinned at the top of all listings and search results for 7 full days.
-          </div>
-        </div>
-      </label>
+      <div class="hint">Want more visibility? After publishing, choose “Make Top Ad – Rs. 200” from My Ads. Top Ads are activated after payment approval.</div>
 
       <button type="submit" id="postSubmitBtn" class="btn btn-primary" style="width:100%; justify-content:center;">Publish Ad</button>
     </form>
   </div>
 </div>
+
+<!-- TOP AD PAYMENT MODAL -->
+<div class="modal-backdrop" id="boostPaymentModal"><div class="modal">
+  <div class="modal-header"><h3>Make Top Ad – Rs. 200</h3><button class="close-btn" onclick="closeModal('boostPaymentModal')">&times;</button></div>
+  <div id="boostBankDetails" class="account-card"></div>
+  <p style="font-size:.88rem;margin:10px 0 14px;">Payments are reviewed within 24 hours. You will be notified if your payment is approved or rejected. Your Top Ad will be active for 7 days from approval.</p>
+  <form id="boostPaymentForm" onsubmit="submitBoostPayment(event)">
+    <input type="hidden" id="boostAdId" />
+    <div class="form-group"><label>Choose payment verification method *</label>
+      <select id="boostPaymentMethod" onchange="togglePaymentProofField()" required><option value="slip">Upload Payment Slip</option><option value="reference">Enter Reference Number</option></select></div>
+    <div class="form-group" id="boostSlipField"><label>Payment Slip</label><input type="file" id="boostPaymentSlip" accept="image/*,.pdf" /></div>
+    <div class="form-group" id="boostReferenceField" style="display:none"><label>Transaction Reference Number</label><input id="boostReference" placeholder="Enter bank transaction reference" /></div>
+    <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Submit Payment for Review</button>
+  </form>
+</div></div>
 
 <!-- VIEW AD DETAILS MODAL -->
 <div class="modal-backdrop" id="viewModal">
@@ -843,6 +952,12 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://fukrkksdnwdubdbndxep.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_9yx0_Z077mqQ78ANWRjEgA_k-6stEIQ";
+  const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+</script>
 <script>
   /* =====================================================
      SETTINGS — paste your keys here to enable real sign-in
@@ -867,6 +982,8 @@
     "Apple", "Dell", "HP", "Lenovo", "ASUS", "Acer", "MSI",
     "Microsoft", "Samsung", "Huawei", "Razer", "Gigabyte", "Other"
   ];
+  const ELECTRONICS_BRANDS = ["Apple", "Samsung", "Sony", "JBL", "Anker", "Xiaomi", "LG", "Canon", "Nikon", "Logitech", "Razer", "Bose", "Huawei", "Other"];
+
 
   const POPULAR_BRANDS = {
     all: ["Apple", "Samsung", "HONOR", "Xiaomi", "Dell", "HP", "Lenovo", "ASUS"],
@@ -882,7 +999,8 @@
     laptop: {
       ram: ["4GB RAM", "8GB RAM", "12GB RAM", "16GB RAM", "24GB RAM", "32GB RAM", "64GB RAM"],
       storage: ["128GB", "256GB", "512GB", "1TB", "2TB", "4TB"]
-    }
+    },
+    electronics: { ram: [], storage: [] }
   };
 
   function esc(s) {
@@ -1061,10 +1179,204 @@
   let users = JSON.parse(localStorage.getItem("pariganaca_pro_users")) || [];
   let currentUser = JSON.parse(localStorage.getItem("pariganaca_pro_user")) || null;
   let selectedPhotosBase64 = [];
-  let pendingPost = false; // true when a guest tried to post an ad and was sent to register/login
+  let pendingPost = false;
+  let paymentRequests = JSON.parse(localStorage.getItem("pariganaca_payment_requests") || "[]");
+  let paymentSettings = JSON.parse(localStorage.getItem("pariganaca_payment_settings") || "{}");
+
+  // Map Supabase row <-> Frontend ad object (supports flexible column names)
+  function mapRowToAd(r) {
+    if (!r) return null;
+    let photos = r.photos;
+    if (typeof photos === "string") {
+      try { photos = JSON.parse(photos); } catch (e) { photos = photos ? [photos] : []; }
+    }
+    if (!Array.isArray(photos) || !photos.length) {
+      photos = [makeSvgPlaceholder(r.brand || "Pariganaca")];
+    }
+    return {
+      id: r.id,
+      ownerId: r.owner_id || r.seller_id || r.user_id || null,
+      category: r.category || "phone",
+      productType: r.product_type || "",
+      processor: r.processor || "",
+      graphics: r.graphics || "",
+      productSpecs: r.product_specs || "",
+      brand: r.brand || "Other",
+      city: toDistrict(r.city || r.district || "Colombo"),
+      title: r.title || "Untitled Listing",
+      ram: r.ram || "",
+      storage: r.storage || "",
+      price: Number(r.price || 0),
+      negotiable: r.negotiable || "Negotiable",
+      condition: r.condition || "Used",
+      seller: r.seller || r.seller_name || "Seller",
+      phone: r.phone || r.seller_phone || "",
+      desc: r.description || r.desc || "",
+      photos: photos,
+      isTopAd: Boolean(r.is_top_ad),
+      topUntil: r.top_until ? Number(r.top_until) : null,
+      sold: Boolean(r.sold),
+      views: Number(r.views || 0)
+    };
+  }
+
+  function mapAdToRow(ad) {
+    return {
+      id: ad.id,
+      owner_id: ad.ownerId || null,
+      category: ad.category || "phone",
+      product_type: ad.productType || null,
+      processor: ad.processor || null,
+      graphics: ad.graphics || null,
+      product_specs: ad.productSpecs || null,
+      brand: ad.brand || "",
+      city: ad.city || "Colombo",
+      title: ad.title || "",
+      ram: ad.ram || null,
+      storage: ad.storage || null,
+      price: Number(ad.price || 0),
+      negotiable: ad.negotiable || "Negotiable",
+      condition: ad.condition || "Used",
+      seller: ad.seller || "",
+      phone: ad.phone || "",
+      description: ad.desc || "",
+      photos: ad.photos || [],
+      is_top_ad: Boolean(ad.isTopAd),
+      top_until: ad.topUntil ? Number(ad.topUntil) : null,
+      sold: Boolean(ad.sold),
+      views: Number(ad.views || 0)
+    };
+  }
+
+  async function syncAdsFromSupabase() {
+    if (!supabaseClient) return;
+    try {
+      const { data, error } = await supabaseClient
+        .from("ads")
+        .select("*")
+        .order("id", { ascending: false });
+      if (error) {
+        console.warn("Supabase ads load warning:", error.message);
+        return;
+      }
+      if (Array.isArray(data) && data.length > 0) {
+        ads = data.map(mapRowToAd).filter(Boolean);
+        localStorage.setItem("pariganaca_pro_ads", JSON.stringify(ads));
+        renderAds();
+        renderMyAds();
+        renderAdmin();
+      }
+    } catch (err) {
+      console.warn("Supabase sync error:", err);
+    }
+  }
+
+  async function saveAdToSupabase(ad) {
+    if (!supabaseClient) return;
+    const row = mapAdToRow(ad);
+    try {
+      let { error } = await supabaseClient.from("ads").upsert(row, { onConflict: "id" });
+      if (error) {
+        console.warn("Full upsert failed, retrying minimal columns:", error.message);
+        // Fallback if some optional columns (like graphics/product_specs) don't exist in user's table
+        const minimalRow = {
+          id: row.id,
+          brand: row.brand,
+          city: row.city,
+          title: row.title,
+          ram: row.ram,
+          storage: row.storage,
+          price: row.price,
+          condition: row.condition,
+          seller: row.seller,
+          phone: row.phone,
+          description: row.description,
+          photos: row.photos,
+          is_top_ad: row.is_top_ad,
+          top_until: row.top_until,
+          sold: row.sold,
+          views: row.views
+        };
+        const retry = await supabaseClient.from("ads").upsert(minimalRow, { onConflict: "id" });
+        if (retry.error) console.error("Supabase save ad error:", retry.error.message);
+      }
+    } catch (err) {
+      console.error("Supabase save exception:", err);
+    }
+  }
+
+  async function deleteAdFromSupabase(id) {
+    if (!supabaseClient) return;
+    try {
+      const { error } = await supabaseClient.from("ads").delete().eq("id", id);
+      if (error) console.warn("Supabase delete ad warning:", error.message);
+    } catch (err) {
+      console.warn("Supabase delete exception:", err);
+    }
+  }
+
+  async function syncPaymentsFromSupabase() {
+    if (!supabaseClient) return;
+    try {
+      const { data, error } = await supabaseClient
+        .from("payment_requests")
+        .select("*")
+        .order("id", { ascending: false });
+      if (!error && Array.isArray(data) && data.length > 0) {
+        paymentRequests = data.map(r => ({
+          id: r.id,
+          adId: r.ad_id,
+          adTitle: r.ad_title || "Ad",
+          sellerId: r.seller_id || null,
+          sellerName: r.seller_name || "Seller",
+          sellerPhone: r.seller_phone || "",
+          amount: r.amount || 200,
+          method: r.method || "reference",
+          reference: r.reference || "",
+          slipDataUrl: r.slip_data_url || "",
+          slipName: r.slip_name || "",
+          status: r.status || "pending",
+          submittedAt: r.submitted_at ? Number(r.submitted_at) : Date.now(),
+          reviewedAt: r.reviewed_at ? Number(r.reviewed_at) : null,
+          rejectionReason: r.rejection_reason || ""
+        }));
+        localStorage.setItem("pariganaca_payment_requests", JSON.stringify(paymentRequests));
+        renderPaymentRequests();
+        renderMyAds();
+      }
+    } catch (err) {
+      console.warn("Supabase payment sync warning:", err);
+    }
+  }
+
+  async function savePaymentToSupabase(req) {
+    if (!supabaseClient) return;
+    try {
+      const { error } = await supabaseClient.from("payment_requests").upsert({
+        id: req.id,
+        ad_id: req.adId,
+        ad_title: req.adTitle,
+        seller_id: req.sellerId,
+        seller_name: req.sellerName,
+        seller_phone: req.sellerPhone,
+        amount: req.amount,
+        method: req.method,
+        reference: req.reference,
+        slip_data_url: req.slipDataUrl,
+        slip_name: req.slipName,
+        status: req.status,
+        submitted_at: req.submittedAt,
+        reviewed_at: req.reviewedAt,
+        rejection_reason: req.rejectionReason
+      }, { onConflict: "id" });
+      if (error) console.warn("Supabase payment upsert warning:", error.message);
+    } catch (err) {
+      console.warn("Supabase payment save exception:", err);
+    }
+  }
 
   // Migrate any older saved data (cities -> districts)
-  let currentCategory = "all"; // all | phone | laptop
+  let currentCategory = "all"; // all | phone | laptop | electronics
 
   function normalizeAds() {
     ads.forEach(a => {
@@ -1104,6 +1416,7 @@
             </div>
             <button onclick="openAccount()">👤 My Account</button>
             <button onclick="closeProfileMenu(); switchView('myads')">📋 My Ads</button>
+            ${(currentUser.role === "admin" || currentUser.isAdmin === true) ? `<button onclick="closeProfileMenu(); switchView('admin')">🛡️ Admin Dashboard</button>` : ""}
             <button class="pm-logout" onclick="logoutUser()">Logout</button>
           </div>
         </div>
@@ -1124,6 +1437,160 @@
       saveState();
       switchView("home");
     }
+  }
+
+  // Top Ad payment workflow (local prototype). Production use requires Supabase tables,
+  // Storage, authentication and Row Level Security; browser storage is not shared or secure.
+  function persistPaymentState() {
+    localStorage.setItem("pariganaca_payment_requests", JSON.stringify(paymentRequests));
+    localStorage.setItem("pariganaca_payment_settings", JSON.stringify(paymentSettings));
+  }
+
+  function loadPaymentSettingsUI() {
+    const fields = {
+      bankNameSetting: paymentSettings.bankName || "",
+      bankHolderSetting: paymentSettings.accountHolder || "",
+      bankAccountSetting: paymentSettings.accountNumber || "",
+      bankBranchSetting: paymentSettings.branch || "",
+      paymentWhatsAppSetting: paymentSettings.whatsapp || ""
+    };
+    Object.entries(fields).forEach(([id, value]) => {
+      const el = document.getElementById(id);
+      if (el && document.activeElement !== el) el.value = value;
+    });
+    const target = document.getElementById("boostBankDetails");
+    if (target) {
+      const hasDetails = paymentSettings.bankName || paymentSettings.accountNumber;
+      target.innerHTML = hasDetails
+        ? `<strong>Bank Transfer Details</strong><div style="margin-top:8px;line-height:1.8;font-size:.88rem;">Bank: ${esc(paymentSettings.bankName || "Not set")}<br>Account Name: ${esc(paymentSettings.accountHolder || "Not set")}<br>Account Number: <strong>${esc(paymentSettings.accountNumber || "Not set")}</strong><br>Branch: ${esc(paymentSettings.branch || "Not set")}</div><div class="hint" style="margin-top:8px;">Top Ad fee: Rs. 200 (7 days). Please transfer the exact amount.${paymentSettings.whatsapp ? `<br>Payment help: ${esc(paymentSettings.whatsapp)}` : ""}</div>`
+        : `<strong>Bank Transfer Details</strong><p class="hint" style="margin-top:6px;">The owner has not added bank details yet. Please contact the website administrator before making a payment.</p>`;
+    }
+  }
+
+  function savePaymentSettings() {
+    if (!currentUser || !(currentUser.role === "admin" || currentUser.isAdmin === true)) {
+      alert("Admin access is required. In this prototype, local browser roles are not secure.");
+      return;
+    }
+    paymentSettings = {
+      bankName: document.getElementById("bankNameSetting").value.trim(),
+      accountHolder: document.getElementById("bankHolderSetting").value.trim(),
+      accountNumber: document.getElementById("bankAccountSetting").value.trim(),
+      branch: document.getElementById("bankBranchSetting").value.trim(),
+      whatsapp: document.getElementById("paymentWhatsAppSetting").value.trim()
+    };
+    persistPaymentState();
+    loadPaymentSettingsUI();
+    alert("Payment settings saved in this browser.");
+  }
+
+  function togglePaymentProofField() {
+    const method = document.getElementById("boostPaymentMethod").value;
+    document.getElementById("boostSlipField").style.display = method === "slip" ? "block" : "none";
+    document.getElementById("boostReferenceField").style.display = method === "reference" ? "block" : "none";
+    document.getElementById("boostPaymentSlip").required = method === "slip";
+    document.getElementById("boostReference").required = method === "reference";
+  }
+
+  function openBoostPayment(adId) {
+    if (!currentUser) { openLoginModal(); return; }
+    const ad = ads.find(a => String(a.id) === String(adId));
+    if (!ad || !isMyAd(ad)) { alert("You can only request a Top Ad for your own listing."); return; }
+    if (isTopActive(ad)) { alert("This ad is already an active Top Ad."); return; }
+    const pending = paymentRequests.some(r => String(r.adId) === String(adId) && r.status === "pending");
+    if (pending) { alert("A payment request for this ad is already waiting for review."); return; }
+    document.getElementById("boostAdId").value = adId;
+    document.getElementById("boostPaymentForm").reset();
+    togglePaymentProofField();
+    loadPaymentSettingsUI();
+    document.getElementById("boostPaymentModal").classList.add("open");
+  }
+
+  function submitBoostPayment(event) {
+    event.preventDefault();
+    if (!currentUser) { closeModal("boostPaymentModal"); openLoginModal(); return; }
+    const adId = document.getElementById("boostAdId").value;
+    const ad = ads.find(a => String(a.id) === String(adId));
+    if (!ad || !isMyAd(ad)) { alert("This ad does not belong to your account."); return; }
+    if (paymentRequests.some(r => String(r.adId) === String(adId) && r.status === "pending")) {
+      alert("A payment request is already pending for this ad."); return;
+    }
+    const method = document.getElementById("boostPaymentMethod").value;
+    const reference = document.getElementById("boostReference").value.trim();
+    const slip = document.getElementById("boostPaymentSlip").files[0];
+    if (method === "reference" && !reference) { alert("Please enter the bank reference number."); return; }
+    if (method === "slip" && !slip) { alert("Please upload the payment slip."); return; }
+    if (slip && slip.size > 5 * 1024 * 1024) { alert("Payment slip must be 5 MB or smaller."); return; }
+    const saveRequest = (slipDataUrl = "") => {
+      const newReq = {
+        id: Date.now(), adId: ad.id, adTitle: ad.title, sellerId: currentUser.id,
+        sellerName: currentUser.name || "Seller", sellerPhone: currentUser.phone || "",
+        amount: 200, method, reference, slipDataUrl, slipName: slip ? slip.name : "",
+        status: "pending", submittedAt: Date.now(), reviewedAt: null, rejectionReason: ""
+      };
+      paymentRequests.unshift(newReq);
+      persistPaymentState();
+      savePaymentToSupabase(newReq);
+      closeModal("boostPaymentModal");
+      renderMyAds();
+      alert("Payment request submitted. Your payment will be reviewed within 24 hours. You will be notified if it is approved or rejected. Your Top Ad will be active for 7 days from the time of approval.");
+    };
+    if (slip) {
+      const reader = new FileReader();
+      reader.onload = e => saveRequest(String(e.target.result || ""));
+      reader.onerror = () => alert("Could not read the payment slip. Please try again.");
+      reader.readAsDataURL(slip);
+    } else saveRequest();
+  }
+
+  function renderPaymentRequests() {
+    const el = document.getElementById("paymentRequestsList");
+    if (!el) return;
+    if (!paymentRequests.length) { el.innerHTML = '<p class="hint">No payment requests yet.</p>'; return; }
+    el.innerHTML = paymentRequests.map(r => {
+      const status = r.status || "pending";
+      const proof = r.method === "slip"
+        ? (r.slipDataUrl ? `<a href="${r.slipDataUrl}" target="_blank" rel="noopener">View payment slip</a>` : esc(r.slipName || "Slip unavailable"))
+        : `Reference: <strong>${esc(r.reference || "Not provided")}</strong>`;
+      return `<div class="account-card" style="margin:10px 0;padding:14px;">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;"><strong>${esc(r.adTitle || "Ad")} — Rs. 200</strong><span class="payment-status ${status}">${status.toUpperCase()}</span></div>
+        <div class="hint" style="margin:6px 0 10px;">Seller: ${esc(r.sellerName || "")} ${esc(r.sellerPhone || "")} • ${new Date(r.submittedAt).toLocaleString()}</div>
+        <div style="font-size:.86rem;margin-bottom:10px;">${proof}</div>
+        ${status === "pending" ? `<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary btn-sm" onclick="reviewPaymentRequest(${Number(r.id)},'approved')">Approve Payment</button><button class="btn btn-danger btn-sm" onclick="reviewPaymentRequest(${Number(r.id)},'rejected')">Reject Payment</button></div>` : `<div class="hint">${status === "approved" ? "Top Ad activated for 7 days from approval." : "Reason: " + esc(r.rejectionReason || "Not provided")}</div>`}
+      </div>`;
+    }).join("");
+  }
+
+  function reviewPaymentRequest(requestId, decision) {
+    if (!currentUser || !(currentUser.role === "admin" || currentUser.isAdmin === true)) {
+      alert("Admin access is required. Browser-stored roles are not secure for production."); return;
+    }
+    const req = paymentRequests.find(r => Number(r.id) === Number(requestId));
+    if (!req || req.status !== "pending") return;
+    let reason = "";
+    if (decision === "rejected") {
+      reason = prompt("Reason for rejecting this payment (shown to the seller):", "Payment could not be verified.");
+      if (reason === null) return;
+      reason = reason.trim() || "Payment could not be verified.";
+    }
+    req.status = decision;
+    req.reviewedAt = Date.now();
+    req.rejectionReason = reason;
+    const ad = ads.find(a => String(a.id) === String(req.adId));
+    if (decision === "approved" && ad) {
+      ad.isTopAd = true;
+      ad.topUntil = Date.now() + 7 * 24 * 60 * 60 * 1000;
+      ad.topApprovedAt = Date.now();
+      saveAdToSupabase(ad);
+    }
+    persistPaymentState();
+    savePaymentToSupabase(req);
+    saveState();
+    renderPaymentRequests();
+    renderAdmin();
+    renderAds();
+    renderMyAds();
+    alert(decision === "approved" ? "Payment approved. Top Ad is active for 7 days." : "Payment rejected. The seller can see the rejection status in this browser prototype.");
   }
 
   function initDropdowns() {
@@ -1152,6 +1619,7 @@
   function brandsFor(cat) {
     if (cat === "laptop") return LAPTOP_BRANDS;
     if (cat === "phone") return PHONE_BRANDS;
+    if (cat === "electronics") return ELECTRONICS_BRANDS;
     const merged = [...PHONE_BRANDS.filter(b => b !== "Other"), ...LAPTOP_BRANDS.filter(b => b !== "Other")];
     return [...new Set(merged)].sort((a, b) => a.localeCompare(b)).concat("Other");
   }
@@ -1162,8 +1630,9 @@
       brandsFor(currentCategory).map(b => `<option value="${b}">${b}</option>`).join("");
 
     const chips = document.getElementById("brandChips");
+    const popular = POPULAR_BRANDS[currentCategory] || (currentCategory === "electronics" ? ELECTRONICS_BRANDS.slice(0,7) : []);
     chips.innerHTML = `<div class="chip active" onclick="selectBrandChip('', this)">All Brands</div>` +
-      POPULAR_BRANDS[currentCategory].map(b => `<div class="chip" onclick="selectBrandChip('${b}', this)">${b}</div>`).join("");
+      popular.map(b => `<div class="chip" onclick="selectBrandChip('${b}', this)">${b}</div>`).join("");
   }
 
   function setCategory(cat) {
@@ -1173,23 +1642,56 @@
     renderAds();
   }
 
+  function selectHomeCategory(cat) {
+    currentCategory = cat;
+    document.querySelectorAll(".category-card").forEach(card => card.classList.toggle("active", card.dataset.cat === cat));
+    const panel = document.getElementById("filtersPanel");
+    panel.classList.add("open");
+    document.getElementById("filterToggle").textContent = "⚙ Hide Filters";
+    refreshBrandUI();
+    document.getElementById("productTypeFilter").style.display = cat === "electronics" ? "block" : "none";
+    renderAds();
+    document.getElementById("listTitle").textContent = cat === "phone" ? "Phones & Tablets" : cat === "laptop" ? "Laptops" : "Electronics & Accessories";
+  }
+
+  function toggleFilters() {
+    const panel = document.getElementById("filtersPanel");
+    const open = panel.classList.toggle("open");
+    document.getElementById("filterToggle").textContent = open ? "⚙ Hide Filters" : "⚙ Filters";
+  }
+
+  function toggleTheme() {
+    const dark = document.body.classList.toggle("dark-mode");
+    localStorage.setItem("pariganaca_theme", dark ? "dark" : "light");
+    document.getElementById("themeToggle").textContent = dark ? "☀ Light" : "🌙 Dark";
+  }
+  (function initTheme(){
+    const dark = localStorage.getItem("pariganaca_theme") === "dark";
+    document.body.classList.toggle("dark-mode", dark);
+    const btn = document.getElementById("themeToggle");
+    if (btn) btn.textContent = dark ? "☀ Light" : "🌙 Dark";
+  })();
+
   function updatePostCategoryUI() {
     const cat = document.getElementById("postCategory").value || "phone";
-    document.getElementById("postBrand").innerHTML =
-      brandsFor(cat).map(b => `<option value="${b}">${b}</option>`).join("");
-
+    const brandList = brandsFor(cat);
+    document.getElementById("postBrandSuggestions").innerHTML = brandList.filter(b => b !== "Other").map(b => `<option value="${esc(b)}"></option>`).join("");
     const specs = SPEC_OPTIONS[cat];
-    document.getElementById("postRam").innerHTML =
-      `<option value="">-- Select RAM --</option>` + specs.ram.map(r => `<option value="${r}">${r}</option>`).join("");
-    document.getElementById("postStorage").innerHTML =
-      `<option value="">-- Select Storage --</option>` + specs.storage.map(s => `<option value="${s}">${s}</option>`).join("");
-
     const isLaptop = cat === "laptop";
+    const isElectronics = cat === "electronics";
+    document.getElementById("postRam").innerHTML = `<option value="">-- Select RAM --</option>` + specs.ram.map(r => `<option value="${r}">${r}</option>`).join("");
+    document.getElementById("postStorage").innerHTML = `<option value="">-- Select Storage --</option>` + specs.storage.map(v => `<option value="${v}">${v}</option>`).join("");
+    document.getElementById("postRam").required = !isElectronics;
+    document.getElementById("postStorage").required = !isElectronics;
+    document.getElementById("postRam").closest(".form-group").style.display = isElectronics ? "none" : "block";
+    document.getElementById("postStorage").closest(".form-group").style.display = isElectronics ? "none" : "block";
     document.getElementById("postProcGroup").style.display = isLaptop ? "block" : "none";
     document.getElementById("postProcessor").required = isLaptop;
-    document.getElementById("postTitle").placeholder = isLaptop
-      ? "e.g. Dell XPS 13 9310 or HP Pavilion 15"
-      : "e.g. HONOR 200 Pro 5G or iPad Air 5th Gen";
+    document.getElementById("postGraphicsGroup").style.display = isLaptop ? "block" : "none";
+    document.getElementById("postProductTypeGroup").style.display = isElectronics ? "block" : "none";
+    document.getElementById("postProductType").required = isElectronics;
+    document.getElementById("postElectronicsSpecGroup").style.display = isElectronics ? "block" : "none";
+    document.getElementById("postTitle").placeholder = isLaptop ? "e.g. Dell XPS 13 9310 or HP Pavilion 15" : isElectronics ? "e.g. Sony WH-1000XM5 Wireless Headphones" : "e.g. HONOR 200 Pro 5G or iPad Air 5th Gen";
   }
 
   /* ---------- PROFILE MENU AND ACCOUNT PAGE ---------- */
@@ -1391,12 +1893,15 @@
       const adDistrict = ad.city || "";
       const adPrice = Number(ad.price);
       const matchQuery = !q || ad.title.toLowerCase().includes(q) || ad.brand.toLowerCase().includes(q) || (ad.desc && ad.desc.toLowerCase().includes(q));
+      const matchCategory = currentCategory === "all" || ad.category === currentCategory;
+      const productType = document.getElementById("productTypeFilter")?.value || "";
+      const matchProductType = !productType || ad.productType === productType;
       const matchBrand = !brand || ad.brand === brand;
       const matchDistrict = !district || adDistrict === district;
       const matchCond = !cond || ad.condition === cond;
       const matchMin = minPrice === null || adPrice >= minPrice;
       const matchMax = maxPrice === null || adPrice <= maxPrice;
-      return matchQuery && matchBrand && matchDistrict && matchCond && matchMin && matchMax;
+      return matchCategory && matchQuery && matchProductType && matchBrand && matchDistrict && matchCond && matchMin && matchMax;
     });
 
     if (sort === "price_asc") filtered.sort((a, b) => a.price - b.price);
@@ -1474,7 +1979,7 @@
           <td>
             ${activeTop
               ? `<span class="badge-top">Active (${formatDaysLeft(ad.topUntil)})</span>`
-              : `<button class="btn btn-accent btn-sm" onclick="boostExistingAd(${ad.id})">Boost Rs. 200 (7D)</button>`
+              : (() => { const pr = paymentRequests.find(r => String(r.adId) === String(ad.id)); return pr && pr.status === "pending" ? '<span class="payment-status">Payment under review</span>' : pr && pr.status === "rejected" ? `<span class="payment-status rejected">Payment rejected</span><div class="hint">${esc(pr.rejectionReason || "")}</div><button class="btn btn-accent btn-sm" onclick="boostExistingAd(${ad.id})">Submit Again</button>` : `<button class="btn btn-accent btn-sm" onclick="boostExistingAd(${ad.id})">Boost Rs. 200 (7D)</button>`; })()
             }
           </td>
           <td style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -1488,12 +1993,14 @@
   }
 
   function renderAdmin() {
+    loadPaymentSettingsUI();
+    renderPaymentRequests();
     const activeTopCount = ads.filter(a => isTopActive(a)).length;
     const totalRevenue = ads.filter(a => a.isTopAd).length * 200;
     const totalViews = ads.reduce((sum, item) => sum + (item.views || 0), 0);
 
     document.getElementById("adminStats").innerHTML = `
-      <div class="stat-box"><div class="stat-label">Total Listings</div><div class="stat-val">${ads.length}</div></div>
+      <div class="stat-box"><div class="stat-label">Total Ads</div><div class="stat-val">${ads.length}</div></div>
       <div class="stat-box"><div class="stat-label">Registered Users</div><div class="stat-val">${users.length}</div></div>
       <div class="stat-box"><div class="stat-label">Total Site Viewers</div><div class="stat-val">👁️ ${totalViews.toLocaleString()}</div></div>
       <div class="stat-box"><div class="stat-label">Active Top Ads (7D)</div><div class="stat-val" style="color:#d97706;">${activeTopCount}</div></div>
@@ -1521,24 +2028,13 @@
     }).join("");
   }
 
-  function boostExistingAd(id) {
-    const ad = ads.find(a => a.id === id);
-    if (!ad) return;
-    if (confirm(`Pin "${ad.title}" on top of every page for 7 days (Rs. 200)?`)) {
-      ad.isTopAd = true;
-      ad.topUntil = Date.now() + 7 * 24 * 60 * 60 * 1000;
-      ad.sold = false;
-      saveState();
-      renderAds();
-      renderMyAds();
-      renderAdmin();
-    }
-  }
+  function boostExistingAd(id) { openBoostPayment(id); }
 
   function toggleSold(id) {
     const ad = ads.find(a => a.id === id);
     if (!ad) return;
     ad.sold = !ad.sold;
+    saveAdToSupabase(ad);
     saveState();
     renderAds();
     renderMyAds();
@@ -1548,6 +2044,7 @@
     if (!confirm("Delete this ad permanently?")) return;
     ads = ads.filter(a => a.id !== id);
     favorites = favorites.filter(f => f !== id);
+    deleteAdFromSupabase(id);
     saveState();
     renderAds();
     renderMyAds();
@@ -1574,6 +2071,7 @@
   function resetFilters() {
     document.getElementById("searchInput").value = "";
     document.getElementById("brandFilter").value = "";
+    document.getElementById("productTypeFilter").value = "";
     document.getElementById("cityFilter").value = "";
     document.getElementById("conditionFilter").value = "";
     document.getElementById("minPriceFilter").value = "";
@@ -1597,7 +2095,7 @@
     document.getElementById("editAdId").value = "";
     document.getElementById("postModalTitle").textContent = "Post New Ad";
     document.getElementById("postSubmitBtn").textContent = "Publish Ad Now";
-    document.getElementById("photoInputLabel").textContent = "Upload Photos (Up to 5 Photos Max)";
+    document.getElementById("photoInputLabel").textContent = "Upload Photos (Up to 4 Photos Max)";
     document.getElementById("photoPreview").innerHTML = "";
     document.getElementById("photoError").textContent = "";
     document.getElementById("postSeller").value = currentUser.name || "";
@@ -1611,13 +2109,19 @@
     if (!ad) return;
 
     document.getElementById("postForm").reset();
+    document.getElementById("postCategory").value = ad.category || "phone";
+    updatePostCategoryUI();
     document.getElementById("editAdId").value = ad.id;
     document.getElementById("postModalTitle").textContent = "Edit Your Ad";
     document.getElementById("postSubmitBtn").textContent = "Save Changes";
-    document.getElementById("photoInputLabel").textContent = "Replace Photos (Optional — Max 5 Photos)";
+    document.getElementById("photoInputLabel").textContent = "Replace Photos (Optional — Max 4 Photos)";
     document.getElementById("photoError").textContent = "";
 
     document.getElementById("postBrand").value = ad.brand;
+    document.getElementById("postProductType").value = ad.productType || "";
+    document.getElementById("postProcessor").value = ad.processor || "";
+    document.getElementById("postGraphics").value = ad.graphics || "";
+    document.getElementById("postElectronicsSpecs").value = ad.productSpecs || "";
     document.getElementById("postCity").value = ad.city || "Colombo";
     document.getElementById("postTitle").value = ad.title;
     document.getElementById("postRam").value = ad.ram || "";
@@ -1628,7 +2132,6 @@
     document.getElementById("postSeller").value = ad.seller;
     document.getElementById("postPhone").value = ad.phone;
     document.getElementById("postDesc").value = ad.desc || "";
-    document.getElementById("postBoost").checked = isTopActive(ad);
 
     selectedPhotosBase64 = [...(ad.photos || [])];
     document.getElementById("photoPreview").innerHTML = selectedPhotosBase64
@@ -1642,23 +2145,33 @@
     document.getElementById(id).classList.remove("open");
   }
 
-  function compressImage(file, maxWidth = 800, quality = 0.75) {
-    return new Promise((resolve) => {
+  function compressImage(file, maxWidth = 1600, quality = 0.82, maxBytes = 2 * 1024 * 1024) {
+    return new Promise((resolve, reject) => {
       const reader = new FileReader();
-      reader.onload = (event) => {
+      reader.onerror = () => reject(new Error("Could not read image."));
+      reader.onload = event => {
         const img = new Image();
+        img.onerror = () => reject(new Error("Invalid image file."));
         img.onload = () => {
-          const canvas = document.createElement("canvas");
-          let w = img.width, h = img.height;
-          if (w > maxWidth) {
-            h = Math.round((h * maxWidth) / w);
-            w = maxWidth;
+          let scale = Math.min(1, maxWidth / img.width);
+          let q = quality;
+          let dataUrl = "";
+          for (let attempt = 0; attempt < 18; attempt++) {
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext("2d", { alpha: false });
+            ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            dataUrl = canvas.toDataURL("image/jpeg", q);
+            const estimatedBytes = Math.floor((dataUrl.length - dataUrl.indexOf(",") - 1) * 0.75);
+            if (estimatedBytes <= maxBytes) return resolve(dataUrl);
+            if (q > 0.48) q -= 0.08;
+            else scale *= 0.82;
           }
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL("image/jpeg", quality));
+          const finalBytes = Math.floor((dataUrl.length - dataUrl.indexOf(",") - 1) * 0.75);
+          if (finalBytes <= maxBytes) resolve(dataUrl);
+          else reject(new Error("Could not compress this image below 2 MB. Please choose another image."));
         };
         img.src = event.target.result;
       };
@@ -1672,8 +2185,8 @@
     const previewEl = document.getElementById("photoPreview");
     errEl.textContent = "";
 
-    if (files.length > 5) {
-      errEl.textContent = "Maximum 5 photos allowed per ad. Please select up to 5 images.";
+    if (files.length > 4) {
+      errEl.textContent = "Maximum 4 photos allowed per ad. Please select up to 4 images.";
       event.target.value = "";
       return;
     }
@@ -1682,9 +2195,17 @@
       previewEl.innerHTML = "";
       selectedPhotosBase64 = [];
       for (const file of files) {
-        const compressed = await compressImage(file);
-        selectedPhotosBase64.push(compressed);
-        previewEl.innerHTML += `<div class="preview-item"><img src="${compressed}" /></div>`;
+        if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) {
+          errEl.textContent = `${file.name}: please use an image file no larger than 5 MB.`;
+          continue;
+        }
+        try {
+          const compressed = await compressImage(file, 1600, 0.82, 2 * 1024 * 1024);
+          selectedPhotosBase64.push(compressed);
+          previewEl.innerHTML += `<div class="preview-item"><img src="${compressed}" /></div>`;
+        } catch (err) {
+          errEl.textContent = err.message || "Image compression failed.";
+        }
       }
     }
   }
@@ -1700,16 +2221,15 @@
       return;
     }
 
+    const category = document.getElementById("postCategory").value;
     const ram = document.getElementById("postRam").value;
     const storage = document.getElementById("postStorage").value;
-    if (!ram || !storage) {
-      alert("Please select both RAM and Storage.");
-      return;
-    }
+    if (category !== "electronics" && (!ram || !storage)) { alert("Please select both RAM and Storage."); return; }
+    if (category === "electronics" && !document.getElementById("postProductType").value) { alert("Please select a product type."); return; }
 
     const editId = document.getElementById("editAdId").value;
-    const isBoost = document.getElementById("postBoost").checked;
-    const brand = document.getElementById("postBrand").value;
+    const isBoost = false;
+    const brand = document.getElementById("postBrand").value.trim();
     const phone = document.getElementById("postPhone").value.trim();
 
     // Remember phone on the account (useful for Google/Facebook sign-ups that have no phone yet)
@@ -1723,9 +2243,13 @@
       const idx = ads.findIndex(a => a.id === Number(editId));
       if (idx !== -1) {
         const existing = ads[idx];
-        const wasTop = isTopActive(existing);
         ads[idx] = {
           ...existing,
+          category,
+          productType: category === "electronics" ? document.getElementById("postProductType").value : "",
+          processor: category === "laptop" ? document.getElementById("postProcessor").value.trim() : "",
+          graphics: category === "laptop" ? document.getElementById("postGraphics").value.trim() : "",
+          productSpecs: category === "electronics" ? document.getElementById("postElectronicsSpecs").value.trim() : "",
           brand,
           city: document.getElementById("postCity").value,
           title: document.getElementById("postTitle").value.trim(),
@@ -1738,9 +2262,10 @@
           phone,
           desc: document.getElementById("postDesc").value.trim(),
           photos: selectedPhotosBase64.length ? selectedPhotosBase64 : existing.photos,
-          isTopAd: isBoost,
-          topUntil: isBoost ? (wasTop ? existing.topUntil : Date.now() + 7 * 24 * 60 * 60 * 1000) : null
+          isTopAd: existing.isTopAd,
+          topUntil: existing.topUntil
         };
+        saveAdToSupabase(ads[idx]);
       }
       saveState();
       closeModal("postModal");
@@ -1753,6 +2278,11 @@
     const newAd = {
       id: Date.now(),
       ownerId: currentUser.id,
+      category,
+      productType: category === "electronics" ? document.getElementById("postProductType").value : "",
+      processor: category === "laptop" ? document.getElementById("postProcessor").value.trim() : "",
+      graphics: category === "laptop" ? document.getElementById("postGraphics").value.trim() : "",
+      productSpecs: category === "electronics" ? document.getElementById("postElectronicsSpecs").value.trim() : "",
       brand,
       city: document.getElementById("postCity").value,
       title: document.getElementById("postTitle").value.trim(),
@@ -1772,6 +2302,7 @@
     };
 
     ads.unshift(newAd);
+    saveAdToSupabase(newAd);
     saveState();
     closeModal("postModal");
     switchView("home");
@@ -1966,6 +2497,7 @@
     if (!ad) return;
 
     ad.views = (ad.views || 0) + 1;
+    saveAdToSupabase(ad);
     saveState();
     renderAds();
 
@@ -2003,8 +2535,11 @@
         <span class="spec-pill">Brand: ${ad.brand}</span>
         <span class="spec-pill">District: ${districtName}</span>
         <span class="spec-pill">Condition: ${ad.condition}</span>
+        ${ad.productType ? `<span class="spec-pill">${esc(ad.productType)}</span>` : ''}
         ${ad.ram ? `<span class="spec-pill">RAM: ${ad.ram}</span>` : ''}
         ${ad.storage ? `<span class="spec-pill">Storage: ${ad.storage}</span>` : ''}
+        ${ad.processor ? `<span class="spec-pill">${esc(ad.processor)}</span>` : ''}
+        ${ad.productSpecs ? `<span class="spec-pill">${esc(ad.productSpecs)}</span>` : ''}
       </div>
       <p style="margin-bottom:16px;color:#334155;">${ad.desc || "No additional description provided."}</p>
       <div style="background:#f8fafc;padding:14px;border-radius:12px;border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
@@ -2030,22 +2565,14 @@
   }
 
   initDropdowns();
+  loadPaymentSettingsUI();
   updateHeaderUI();
   renderAds();
+  syncAdsFromSupabase();
+  syncPaymentsFromSupabase();
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = "https://fukrkksdnwdubdbndxep.supabase.co";
-const SUPABASE_KEY = "sb_publishable_9yx0_Z077mqQ78ANWRjEgA_k-6stEIQ";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-console.log("Pariganaca.lk connected to Supabase!");
-</script>
 
 </body>
 </html>
