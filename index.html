@@ -586,7 +586,7 @@
       <div class="section-head">
         <div class="section-title">
           <span class="badge-top">Top Ads</span>
-          <span>Pinned on Top (Rs. 200 • 7-Day Boost)</span>
+          <span>Pinned on Top (Rs. 200 • 10-Day Boost)</span>
         </div>
       </div>
       <div class="grid" id="topAdsGrid"></div>
@@ -623,7 +623,7 @@
             <th>Price</th>
             <th>Viewers</th>
             <th>Status</th>
-            <th>Top Ad (Rs. 200 / 7D)</th>
+            <th>Top Ad (Rs. 200 / 10D)</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -802,8 +802,8 @@
       </div>
 
       <div class="form-group">
-        <label id="photoInputLabel">Upload Photos (Maximum 4)</label>
-        <div class="hint">Maximum 4 photos. Each original photo can be up to 5 MB; each image is automatically compressed to 2 MB or less before preview.</div>
+        <label id="photoInputLabel">Upload Photos (Up to 4 Photos Max)</label>
+        <div class="hint">Maximum 4 photos. Each photo can be up to 5 MB.</div>
         <input type="file" id="postPhotos" accept="image/jpeg,image/png,image/webp" multiple onchange="handlePhotoSelect(event)" />
         <div id="photoError" class="error-msg"></div>
         <div id="photoPreview" class="preview-strip"></div>
@@ -820,7 +820,7 @@
 <div class="modal-backdrop" id="boostPaymentModal"><div class="modal">
   <div class="modal-header"><h3>Make Top Ad – Rs. 200</h3><button class="close-btn" onclick="closeModal('boostPaymentModal')">&times;</button></div>
   <div id="boostBankDetails" class="account-card"></div>
-  <p style="font-size:.88rem;margin:10px 0 14px;">Payments are reviewed within 24 hours. You will be notified if your payment is approved or rejected. Your Top Ad will be active for 7 days from approval.</p>
+  <p style="font-size:.88rem;margin:10px 0 14px;">Payments are reviewed within 24 hours. You will be notified if your payment is approved or rejected. Your Top Ad will be active for 10 days from approval.</p>
   <form id="boostPaymentForm" onsubmit="submitBoostPayment(event)">
     <input type="hidden" id="boostAdId" />
     <div class="form-group"><label>Choose payment verification method *</label>
@@ -1069,7 +1069,7 @@
       desc: "TRCSL approved brand new sealed box with 1 year Singer / company warranty. Islandwide cash on delivery available.",
       photos: [makeSvgPlaceholder("HONOR X9b 5G", "#0f766e")],
       isTopAd: true,
-      topUntil: Date.now() + 7 * 24 * 60 * 60 * 1000,
+      topUntil: Date.now() + 10 * 24 * 60 * 60 * 1000,
       sold: false,
       views: 142
     },
@@ -1088,7 +1088,7 @@
       desc: "Snapdragon 8 Gen 3, built-in cooling fan, full set with original 80W fast charger and box.",
       photos: [makeSvgPlaceholder("ZTE RedMagic 9 Pro", "#b45309")],
       isTopAd: true,
-      topUntil: Date.now() + 7 * 24 * 60 * 60 * 1000,
+      topUntil: Date.now() + 10 * 24 * 60 * 60 * 1000,
       sold: false,
       views: 98
     },
@@ -1183,7 +1183,6 @@
   let paymentRequests = JSON.parse(localStorage.getItem("pariganaca_payment_requests") || "[]");
   let paymentSettings = JSON.parse(localStorage.getItem("pariganaca_payment_settings") || "{}");
 
-  // Map Supabase row <-> Frontend ad object (supports flexible column names)
   function mapRowToAd(r) {
     if (!r) return null;
     let photos = r.photos;
@@ -1278,7 +1277,6 @@
       let { error } = await supabaseClient.from("ads").upsert(row, { onConflict: "id" });
       if (error) {
         console.warn("Full upsert failed, retrying minimal columns:", error.message);
-        // Fallback if some optional columns (like graphics/product_specs) don't exist in user's table
         const minimalRow = {
           id: row.id,
           brand: row.brand,
@@ -1375,8 +1373,7 @@
     }
   }
 
-  // Migrate any older saved data (cities -> districts)
-  let currentCategory = "all"; // all | phone | laptop | electronics
+  let currentCategory = "all";
 
   function normalizeAds() {
     ads.forEach(a => {
@@ -1439,8 +1436,6 @@
     }
   }
 
-  // Top Ad payment workflow (local prototype). Production use requires Supabase tables,
-  // Storage, authentication and Row Level Security; browser storage is not shared or secure.
   function persistPaymentState() {
     localStorage.setItem("pariganaca_payment_requests", JSON.stringify(paymentRequests));
     localStorage.setItem("pariganaca_payment_settings", JSON.stringify(paymentSettings));
@@ -1462,7 +1457,7 @@
     if (target) {
       const hasDetails = paymentSettings.bankName || paymentSettings.accountNumber;
       target.innerHTML = hasDetails
-        ? `<strong>Bank Transfer Details</strong><div style="margin-top:8px;line-height:1.8;font-size:.88rem;">Bank: ${esc(paymentSettings.bankName || "Not set")}<br>Account Name: ${esc(paymentSettings.accountHolder || "Not set")}<br>Account Number: <strong>${esc(paymentSettings.accountNumber || "Not set")}</strong><br>Branch: ${esc(paymentSettings.branch || "Not set")}</div><div class="hint" style="margin-top:8px;">Top Ad fee: Rs. 200 (7 days). Please transfer the exact amount.${paymentSettings.whatsapp ? `<br>Payment help: ${esc(paymentSettings.whatsapp)}` : ""}</div>`
+        ? `<strong>Bank Transfer Details</strong><div style="margin-top:8px;line-height:1.8;font-size:.88rem;">Bank: ${esc(paymentSettings.bankName || "Not set")}<br>Account Name: ${esc(paymentSettings.accountHolder || "Not set")}<br>Account Number: <strong>${esc(paymentSettings.accountNumber || "Not set")}</strong><br>Branch: ${esc(paymentSettings.branch || "Not set")}</div><div class="hint" style="margin-top:8px;">Top Ad fee: Rs. 200 (10 days). Please transfer the exact amount.${paymentSettings.whatsapp ? `<br>Payment help: ${esc(paymentSettings.whatsapp)}` : ""}</div>`
         : `<strong>Bank Transfer Details</strong><p class="hint" style="margin-top:6px;">The owner has not added bank details yet. Please contact the website administrator before making a payment.</p>`;
     }
   }
@@ -1533,7 +1528,7 @@
       savePaymentToSupabase(newReq);
       closeModal("boostPaymentModal");
       renderMyAds();
-      alert("Payment request submitted. Your payment will be reviewed within 24 hours. You will be notified if it is approved or rejected. Your Top Ad will be active for 7 days from the time of approval.");
+      alert("Payment request submitted. Your payment will be reviewed within 24 hours. You will be notified if it is approved or rejected. Your Top Ad will be active for 10 days from the time of approval.");
     };
     if (slip) {
       const reader = new FileReader();
@@ -1556,7 +1551,7 @@
         <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;"><strong>${esc(r.adTitle || "Ad")} — Rs. 200</strong><span class="payment-status ${status}">${status.toUpperCase()}</span></div>
         <div class="hint" style="margin:6px 0 10px;">Seller: ${esc(r.sellerName || "")} ${esc(r.sellerPhone || "")} • ${new Date(r.submittedAt).toLocaleString()}</div>
         <div style="font-size:.86rem;margin-bottom:10px;">${proof}</div>
-        ${status === "pending" ? `<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary btn-sm" onclick="reviewPaymentRequest(${Number(r.id)},'approved')">Approve Payment</button><button class="btn btn-danger btn-sm" onclick="reviewPaymentRequest(${Number(r.id)},'rejected')">Reject Payment</button></div>` : `<div class="hint">${status === "approved" ? "Top Ad activated for 7 days from approval." : "Reason: " + esc(r.rejectionReason || "Not provided")}</div>`}
+        ${status === "pending" ? `<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary btn-sm" onclick="reviewPaymentRequest(${Number(r.id)},'approved')">Approve Payment</button><button class="btn btn-danger btn-sm" onclick="reviewPaymentRequest(${Number(r.id)},'rejected')">Reject Payment</button></div>` : `<div class="hint">${status === "approved" ? "Top Ad activated for 10 days from approval." : "Reason: " + esc(r.rejectionReason || "Not provided")}</div>`}
       </div>`;
     }).join("");
   }
@@ -1579,7 +1574,7 @@
     const ad = ads.find(a => String(a.id) === String(req.adId));
     if (decision === "approved" && ad) {
       ad.isTopAd = true;
-      ad.topUntil = Date.now() + 7 * 24 * 60 * 60 * 1000;
+      ad.topUntil = Date.now() + 10 * 24 * 60 * 60 * 1000;
       ad.topApprovedAt = Date.now();
       saveAdToSupabase(ad);
     }
@@ -1590,7 +1585,7 @@
     renderAdmin();
     renderAds();
     renderMyAds();
-    alert(decision === "approved" ? "Payment approved. Top Ad is active for 7 days." : "Payment rejected. The seller can see the rejection status in this browser prototype.");
+    alert(decision === "approved" ? "Payment approved. Top Ad is active for 10 days." : "Payment rejected. The seller can see the rejection status in this browser prototype.");
   }
 
   function initDropdowns() {
@@ -1613,8 +1608,6 @@
     const waText = encodeURIComponent(`Hi ${ad.seller}, I saw your "${ad.title}" ad on Pariganaca.lk for Rs. ${Number(ad.price).toLocaleString()}. Is it still available?`);
     return `https://wa.me/${waPhone}?text=${waText}`;
   }
-
-  /* ---------- CATEGORIES: Phones & Tablets / Laptops ---------- */
 
   function brandsFor(cat) {
     if (cat === "laptop") return LAPTOP_BRANDS;
@@ -1693,8 +1686,6 @@
     document.getElementById("postElectronicsSpecGroup").style.display = isElectronics ? "block" : "none";
     document.getElementById("postTitle").placeholder = isLaptop ? "e.g. Dell XPS 13 9310 or HP Pavilion 15" : isElectronics ? "e.g. Sony WH-1000XM5 Wireless Headphones" : "e.g. HONOR 200 Pro 5G or iPad Air 5th Gen";
   }
-
-  /* ---------- PROFILE MENU AND ACCOUNT PAGE ---------- */
 
   function toggleProfileMenu(e) {
     e.stopPropagation();
@@ -1846,13 +1837,13 @@
     return `
       <div class="card ${activeTop ? 'top-ad' : ''}" onclick="openViewModal(${ad.id})">
         <div class="card-img-wrap">
-          ${activeTop ? `<span class="top-ribbon">🔥 TOP AD • Rs.200 (7D)</span>` : ''}
+          ${activeTop ? `<span class="top-ribbon">🔥 TOP AD • Rs.200 (10D)</span>` : ''}
           ${ad.sold ? `<span class="top-ribbon" style="background:#dc2626;color:#fff;">SOLD</span>` : ''}
           <button class="fav-btn" onclick="toggleFavorite(${ad.id}, event)" title="Save Ad">
             ${isFav ? '❤️' : '🤍'}
           </button>
           <img src="${mainPhoto}" alt="${ad.title}" />
-          ${count > 1 ? `<span class="photo-count">📷 ${count}/5</span>` : ''}
+          ${count > 1 ? `<span class="photo-count">📷 ${count}/4</span>` : ''}
         </div>
         <div class="card-body">
           <div>
@@ -1979,7 +1970,7 @@
           <td>
             ${activeTop
               ? `<span class="badge-top">Active (${formatDaysLeft(ad.topUntil)})</span>`
-              : (() => { const pr = paymentRequests.find(r => String(r.adId) === String(ad.id)); return pr && pr.status === "pending" ? '<span class="payment-status">Payment under review</span>' : pr && pr.status === "rejected" ? `<span class="payment-status rejected">Payment rejected</span><div class="hint">${esc(pr.rejectionReason || "")}</div><button class="btn btn-accent btn-sm" onclick="boostExistingAd(${ad.id})">Submit Again</button>` : `<button class="btn btn-accent btn-sm" onclick="boostExistingAd(${ad.id})">Boost Rs. 200 (7D)</button>`; })()
+              : (() => { const pr = paymentRequests.find(r => String(r.adId) === String(ad.id)); return pr && pr.status === "pending" ? '<span class="payment-status">Payment under review</span>' : pr && pr.status === "rejected" ? `<span class="payment-status rejected">Payment rejected</span><div class="hint">${esc(pr.rejectionReason || "")}</div><button class="btn btn-accent btn-sm" onclick="boostExistingAd(${ad.id})">Submit Again</button>` : `<button class="btn btn-accent btn-sm" onclick="boostExistingAd(${ad.id})">Boost Rs. 200 (10D)</button>`; })()
             }
           </td>
           <td style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -2003,7 +1994,7 @@
       <div class="stat-box"><div class="stat-label">Total Ads</div><div class="stat-val">${ads.length}</div></div>
       <div class="stat-box"><div class="stat-label">Registered Users</div><div class="stat-val">${users.length}</div></div>
       <div class="stat-box"><div class="stat-label">Total Site Viewers</div><div class="stat-val">👁️ ${totalViews.toLocaleString()}</div></div>
-      <div class="stat-box"><div class="stat-label">Active Top Ads (7D)</div><div class="stat-val" style="color:#d97706;">${activeTopCount}</div></div>
+      <div class="stat-box"><div class="stat-label">Active Top Ads (10D)</div><div class="stat-val" style="color:#d97706;">${activeTopCount}</div></div>
       <div class="stat-box"><div class="stat-label">Top Ad Revenue (Rs. 200)</div><div class="stat-val" style="color:var(--primary);">Rs. ${totalRevenue.toLocaleString()}</div></div>
     `;
 
@@ -2020,7 +2011,7 @@
           <td>👁️ ${ad.views || 0}</td>
           <td>${activeTop ? `<span class="badge-top">Pinned (${formatDaysLeft(ad.topUntil)})</span>` : 'Regular'}</td>
           <td style="display:flex;gap:6px;flex-wrap:wrap;">
-            ${!activeTop ? `<button class="btn btn-accent btn-sm" onclick="boostExistingAd(${ad.id})">Pin 7D (Rs.200)</button>` : ''}
+            ${!activeTop ? `<button class="btn btn-accent btn-sm" onclick="boostExistingAd(${ad.id})">Pin 10D (Rs.200)</button>` : ''}
             <button class="btn btn-danger btn-sm" onclick="deleteAd(${ad.id})">Remove</button>
           </td>
         </tr>
@@ -2081,10 +2072,7 @@
     renderAds();
   }
 
-  /* ---------- POST / EDIT AD ---------- */
-
   function openPostModal() {
-    // Must be registered / logged in to post an ad
     if (!currentUser) {
       pendingPost = true;
       openRegisterModal(true);
@@ -2171,7 +2159,7 @@
           }
           const finalBytes = Math.floor((dataUrl.length - dataUrl.indexOf(",") - 1) * 0.75);
           if (finalBytes <= maxBytes) resolve(dataUrl);
-          else reject(new Error("Could not compress this image below 2 MB. Please choose another image."));
+          else reject(new Error("Could not process this image. Please choose another image."));
         };
         img.src = event.target.result;
       };
@@ -2204,7 +2192,7 @@
           selectedPhotosBase64.push(compressed);
           previewEl.innerHTML += `<div class="preview-item"><img src="${compressed}" /></div>`;
         } catch (err) {
-          errEl.textContent = err.message || "Image compression failed.";
+          errEl.textContent = err.message || "Could not process image.";
         }
       }
     }
@@ -2213,7 +2201,6 @@
   function handlePostSubmit(event) {
     event.preventDefault();
 
-    // Guard: posting requires an account
     if (!currentUser) {
       closeModal("postModal");
       pendingPost = true;
@@ -2232,7 +2219,6 @@
     const brand = document.getElementById("postBrand").value.trim();
     const phone = document.getElementById("postPhone").value.trim();
 
-    // Remember phone on the account (useful for Google/Facebook sign-ups that have no phone yet)
     if (!currentUser.phone && phone) {
       currentUser.phone = phone;
       const u = users.find(x => x.id === currentUser.id);
@@ -2296,7 +2282,7 @@
       desc: document.getElementById("postDesc").value.trim(),
       photos: selectedPhotosBase64.length ? selectedPhotosBase64 : [makeSvgPlaceholder(brand)],
       isTopAd: isBoost,
-      topUntil: isBoost ? Date.now() + 7 * 24 * 60 * 60 * 1000 : null,
+      topUntil: isBoost ? Date.now() + 10 * 24 * 60 * 60 * 1000 : null,
       sold: false,
       views: 0
     };
@@ -2307,11 +2293,9 @@
     closeModal("postModal");
     switchView("home");
     if (isBoost) {
-      alert("Ad published and pinned to TOP ADS for 7 days (Rs. 200 package)!");
+      alert("Ad published and pinned to TOP ADS for 10 days (Rs. 200 package)!");
     }
   }
-
-  /* ---------- AUTH: LOGIN / REGISTER ---------- */
 
   function openLoginModal(fromPost = false) {
     document.getElementById("loginError").textContent = "";
@@ -2342,7 +2326,6 @@
     document.getElementById("regError").textContent = msg;
   }
 
-  // Runs after any successful login / registration
   function afterAuth() {
     closeModal("registerModal");
     closeModal("loginModal");
@@ -2395,8 +2378,6 @@
     afterAuth();
   }
 
-  /* ---------- AUTH: GOOGLE / FACEBOOK ---------- */
-
   function loadScript(src) {
     return new Promise((resolve, reject) => {
       if (document.querySelector(`script[src="${src}"]`)) return resolve();
@@ -2410,7 +2391,6 @@
   }
 
   function completeSocialLogin(provider, profile) {
-    // Find existing account (same provider id, or same email)
     let user = users.find(u => u.provider === provider && u.providerId === profile.id) ||
                (profile.email && users.find(u => u.email && u.email.toLowerCase() === profile.email.toLowerCase()));
 
@@ -2434,7 +2414,6 @@
   async function socialLogin(provider) {
     showAuthError("");
 
-    // Not configured -> demo sign-in
     if (provider === "google" && !GOOGLE_CLIENT_ID) return openSocialDemo("google");
     if (provider === "facebook" && !FACEBOOK_APP_ID) return openSocialDemo("facebook");
 
@@ -2490,8 +2469,6 @@
     completeSocialLogin(provider, { id: "demo-" + email.toLowerCase(), name, email });
   }
 
-  /* ---------- VIEW AD ---------- */
-
   function openViewModal(id) {
     const ad = ads.find(a => a.id === id);
     if (!ad) return;
@@ -2508,7 +2485,7 @@
     document.getElementById("viewModalContent").innerHTML = `
       <div class="modal-header">
         <div>
-          ${activeTop ? `<span class="badge-top" style="margin-bottom:5px;display:inline-block;">🔥 TOP AD • 7 Days Boost (Rs. 200)</span>` : ''}
+          ${activeTop ? `<span class="badge-top" style="margin-bottom:5px;display:inline-block;">🔥 TOP AD • 10 Days Boost (Rs. 200)</span>` : ''}
           <h3>${ad.title}</h3>
         </div>
         <button class="close-btn" onclick="closeModal('viewModal')">&times;</button>
@@ -2572,9 +2549,5 @@
   syncPaymentsFromSupabase();
 </script>
 
-
-
 </body>
 </html>
-Pariganaca.lk.html
-Displaying Pariganaca.lk.html.
