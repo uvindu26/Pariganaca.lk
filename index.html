@@ -956,6 +956,7 @@
 <script>
   const SUPABASE_URL = "https://fukrkksdnwdubdbndxep.supabase.co";
   const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ1a3Jra3NkbndkdWJkYm5keGVwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNzY0NjksImV4cCI6MjExMjc1MjQ2OX0.OJ1R5YhDHSFQZf_L4L5-42COwqcKDGpmf2Cdz5XWbfU";
+  const ADS_TABLE = "pariganaca_ads";
   const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 </script>
 <script>
@@ -1192,8 +1193,9 @@
     if (!Array.isArray(photos) || !photos.length) {
       photos = [makeSvgPlaceholder(r.brand || "Pariganaca")];
     }
+    const numericId = Number(r.id);
     return {
-      id: r.id,
+      id: Number.isFinite(numericId) && numericId > 0 ? numericId : r.id,
       ownerId: r.owner_id || r.seller_id || r.user_id || null,
       category: r.category || "phone",
       productType: r.product_type || "",
@@ -1221,8 +1223,8 @@
 
   function mapAdToRow(ad) {
     return {
-      id: ad.id,
-      owner_id: ad.ownerId || null,
+      id: Number(ad.id),
+      owner_id: ad.ownerId != null ? String(ad.ownerId) : null,
       category: ad.category || "phone",
       product_type: ad.productType || null,
       processor: ad.processor || null,
@@ -1251,7 +1253,7 @@
     if (!supabaseClient) return;
     try {
       const { data, error } = await supabaseClient
-        .from("ads")
+        .from(ADS_TABLE)
         .select("*")
         .order("id", { ascending: false });
       if (error) {
@@ -1271,42 +1273,25 @@
   }
 
   async function saveAdToSupabase(ad) {
-    if (!supabaseClient) return;
+    if (!supabaseClient) return { ok: false, error: "Supabase client not initialized" };
     const row = mapAdToRow(ad);
     try {
-      let { error } = await supabaseClient.from("ads").upsert(row, { onConflict: "id" });
+      const { error } = await supabaseClient.from(ADS_TABLE).upsert(row, { onConflict: "id" });
       if (error) {
-        console.warn("Full upsert failed, retrying minimal columns:", error.message);
-        const minimalRow = {
-          id: row.id,
-          brand: row.brand,
-          city: row.city,
-          title: row.title,
-          ram: row.ram,
-          storage: row.storage,
-          price: row.price,
-          condition: row.condition,
-          seller: row.seller,
-          phone: row.phone,
-          description: row.description,
-          photos: row.photos,
-          is_top_ad: row.is_top_ad,
-          top_until: row.top_until,
-          sold: row.sold,
-          views: row.views
-        };
-        const retry = await supabaseClient.from("ads").upsert(minimalRow, { onConflict: "id" });
-        if (retry.error) console.error("Supabase save ad error:", retry.error.message);
+        console.error("Supabase save ad error:", error.message);
+        return { ok: false, error: error.message };
       }
+      return { ok: true };
     } catch (err) {
       console.error("Supabase save exception:", err);
+      return { ok: false, error: err.message || String(err) };
     }
   }
 
   async function deleteAdFromSupabase(id) {
     if (!supabaseClient) return;
     try {
-      const { error } = await supabaseClient.from("ads").delete().eq("id", id);
+      const { error } = await supabaseClient.from(ADS_TABLE).delete().eq("id", Number(id));
       if (error) console.warn("Supabase delete ad warning:", error.message);
     } catch (err) {
       console.warn("Supabase delete exception:", err);
@@ -1883,7 +1868,11 @@
     let filtered = ads.filter(ad => {
       const adDistrict = ad.city || "";
       const adPrice = Number(ad.price);
-      const matchQuery = !q || ad.title.toLowerCase().includes(q) || ad.brand.toLowerCase().includes(q) || (ad.desc && ad.desc.toLowerCase().includes(q));
+      const searchable = [
+        ad.title, ad.brand, ad.desc, ad.city,
+        ad.ram, ad.storage, ad.processor, ad.productType, ad.productSpecs
+      ].filter(Boolean).join(" ").toLowerCase();
+      const matchQuery = !q || searchable.includes(q);
       const matchCategory = currentCategory === "all" || ad.category === currentCategory;
       const productType = document.getElementById("productTypeFilter")?.value || "";
       const matchProductType = !productType || ad.productType === productType;
@@ -1897,7 +1886,7 @@
 
     if (sort === "price_asc") filtered.sort((a, b) => a.price - b.price);
     else if (sort === "price_desc") filtered.sort((a, b) => b.price - a.price);
-    else filtered.sort((a, b) => b.id - a.id);
+    else filtered.sort((a, b) => Number(b.id) - Number(a.id));
 
     const topAds = filtered.filter(a => isTopActive(a));
     const regularAds = filtered.filter(a => !isTopActive(a));
@@ -1928,7 +1917,7 @@
 
   function isMyAd(ad) {
     if (!currentUser) return false;
-    return (ad.ownerId && ad.ownerId === currentUser.id) ||
+    return (ad.ownerId && String(ad.ownerId) === String(currentUser.id)) ||
            (currentUser.phone && ad.phone === currentUser.phone);
   }
 
@@ -2198,7 +2187,7 @@
     }
   }
 
-  function handlePostSubmit(event) {
+  async function handlePostSubmit(event) {
     event.preventDefault();
 
     if (!currentUser) {
@@ -2226,7 +2215,7 @@
     }
 
     if (editId) {
-      const idx = ads.findIndex(a => a.id === Number(editId));
+      const idx = ads.findIndex(a => String(a.id) === String(editId));
       if (idx !== -1) {
         const existing = ads[idx];
         ads[idx] = {
@@ -2251,7 +2240,8 @@
           isTopAd: existing.isTopAd,
           topUntil: existing.topUntil
         };
-        saveAdToSupabase(ads[idx]);
+        const res = await saveAdToSupabase(ads[idx]);
+        if (res && !res.ok) alert("Saved locally, but Supabase sync error: " + res.error);
       }
       saveState();
       closeModal("postModal");
@@ -2288,12 +2278,12 @@
     };
 
     ads.unshift(newAd);
-    saveAdToSupabase(newAd);
+    const res = await saveAdToSupabase(newAd);
     saveState();
     closeModal("postModal");
     switchView("home");
-    if (isBoost) {
-      alert("Ad published and pinned to TOP ADS for 10 days (Rs. 200 package)!");
+    if (res && !res.ok) {
+      alert("Ad shown on page, but Supabase save returned an error: " + res.error);
     }
   }
 
