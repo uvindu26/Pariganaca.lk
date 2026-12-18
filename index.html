@@ -11696,6 +11696,123 @@ Quick Example
 
 '4830' → සම්පූර්ණයෙන්ම වෙනස් 64-character hex string එකක්.
 
+okay now how im logging the control pannel
+
+Admin Control Panel එකට log වෙන්න pariganaca_index_merged.html (rename කරපු index.html) එකේ ඔබේ 0784812339 account එකෙන් sign in වෙලා, profile menu එකෙන් Admin Dashboard (PIN) open කරලා Supabase SQL Editor එකේ set කරපු PIN එක enter කරන්න ඕනේ.   
+pariganaca_index_merged.html
+
+1
+0784812339 account එකෙන් login වෙන්න
+Header → Login / Register
+Header එකේ Login (හෝ Register) click කරලා 0784812339 mobile number එකෙන් account එකට sign in වෙන්න.
+Verification: Header එකේ දකුණු පැත්තේ ඔබේ නමේ මුල් අකුර තියෙන avatar button එක පේන්න ඕනේ.
+
+2
+Profile menu එකෙන් Admin Dashboard (PIN) open කරන්න
+Avatar → Dropdown
+Avatar button එක click කරලා open වෙන menu එකෙන් 🛡️ Admin Dashboard (PIN) click කරන්න.
+Verification: Admin PIN Verification modal එක open වෙලා Admin Mobile Number එක 0784812339 ලෙස readonly පේන්න ඕනේ.
+
+3
+ඔබේ PIN එක enter කරලා unlock කරන්න
+verify_admin_pin RPC
+SQL Editor එකේ admin_secrets වලට hash කරලා දාපු PIN එක type කරලා Unlock Admin Control click කරන්න.
+Verification: 🛡️ Admin Control Panel view එක open වෙලා Daily Site Details (Admin Only) table එක load වෙන්න ඕනේ.
+
+Button එක හෝ PIN එක වැඩ නොකළොත් (Quick Checks)
+First time login: 0784812339 තවම local users list එකේ නැත්නම් Register හරහා ඒ number එකෙන් account එකක් හදාගන්න (සමහර browsers වල localStorage users empty නිසා).   
+pariganaca_index_merged.html
+
+PIN error: verify_admin_pin RPC එක true දෙනවද කියලා Supabase SQL Editor එකේ select public.verify_admin_pin('0784812339', 'YOUR_PIN'); run කරලා verify කරන්න.
+
+Browser cache: File update කළාට පස්සේ Ctrl + Shift + R (hard refresh) කරන්න.
+
+i used that number and pin to sign in but cant to log
+
+pariganaca_index_merged.html එකේ account login password එකයි Admin PIN එකයි දෙකක් — handleLoginSubmit check කරන්නේ browser localStorage (pariganaca_pro_users) වල තියෙන password එක, හැබැයි Admin PIN check කරන්නේ Supabase verify_admin_pin RPC එකෙන්. ඒ නිසා fresh browser/device එකක 0784812339 number එකෙන් login වෙන්න බැරි වුණාම (හෝ Invalid mobile number or password එනකොට) Admin Dashboard (PIN) modal එකට යන්නත් බැහැ.   
+pariganaca_index_merged.html
+
+1
+0784812339 සඳහා local account එකක් register කරන්න
+Local account setup
+Register click කරලා Name, Mobile 0784812339, District, සහ Password (8+ chars) දීලා account එක හදන්න.
+Verification: Header එකේ ඔබේ avatar button එක පෙනී, dropdown එකේ 🛡️ Admin Dashboard (PIN) option එක දිස්වේ.
+
+2
+pgcrypto / verify_admin_pin RPC තියෙනවද තහවුරු කරන්න
+Supabase SQL Editor
+Supabase SQL Editor එකේ select public.verify_admin_pin('0784812339', 'YOUR_PIN'); run කරන්න (error එකක් ආවොත් create extension if not exists pgcrypto; + admin_secrets insert SQL එක run කරන්න).
+Verification: Query එක true return කරයි.
+
+3
+Console error එකක් තියෙනවද බලන්න
+Browser DevTools
+F12 → Console tab එක open කරලා Login හෝ PIN unlock try කරද්දී 404/400/RPC error එකක් එනවද බලන්න.
+Verification: Could not find the function public.verify_admin_pin වගේ error එකක් නැතිව request එක pass වේ.
+
+ඉක්මන් Fallback (Login නැතුවම Admin PIN Modal Open කරන්න)
+දැනට handleLoginSubmit local-only නිසා, ඔබේ 0784812339 account එක browser එකේ නැතිව test කරන්න ඕනේ නම් DevTools Console එකේ මේක run කරලා PIN modal එක open කරන්න පුළුවන් (හැබැයි currentUser object එකක් set වෙන්න ඕනේ):   
+pariganaca_index_merged.html
+
+JavaScript
+localStorage.setItem("pariganaca_pro_user", JSON.stringify({
+  id: 1, name: "Admin", phone: "0784812339", city: "Colombo", role: "admin", isAdmin: true
+}));
+location.reload();
+Error message එක හෝ screenshot/console text එක share කළොත් exact cause එක කියන්න පුළුවන්.
+
+i creat local acc with that no.now what
+
+දැන් 0784812339 account එකෙන් logged in වෙලා ඉන්න නිසා, header එකේ තියෙන profile avatar එක හරහා Admin Dashboard (PIN) open කරලා Supabase SQL එකේ set කරපු PIN එකෙන් unlock කරන්න.   
+pariganaca_index_merged.html
+
+Header එකේ දකුණු පැත්තේ තියෙන ඔබේ avatar button (නමේ මුල් අකුර) click කරන්න.
+
+Dropdown menu එකෙන් 🛡️ Admin Dashboard (PIN) තෝරන්න.
+
+Admin PIN Verification modal එකේ 0784812339 යටතේ ඔබේ PIN එක enter කරලා Unlock Admin Control click කරන්න.
+
+🛡️ Admin Control Panel open වුණාම Daily Site Details (Admin Only) load වෙනවද බලලා, අවශ්‍ය නම් Payment Settings (Bank details / Rs. 200 / 10 days) සහ Top Ad Payment Requests check කරන්න.
+
+
+pariganaca_index_merged.html
+Menu එකේ button එක නැත්නම් හෝ PIN error එකක් ආවොත්
+Button නැත්නම්: Ctrl + Shift + R කරලා hard refresh කරන්න (හෝ pariganaca_pro_user එකේ phone එක 0784812339 ද කියලා බලන්න).   
+pariganaca_index_merged.html
+
+PIN error නම්: Supabase SQL Editor එකේ select public.verify_admin_pin('0784812339', 'YOUR_PIN'); run කරලා true එනවද කියලා තහවුරු කරන්න.
+
+nope
+
+හරියටම පේනවා මචං — screenshot එකේ 0784812339 login වෙලා හිටියත් dropdown එකේ My Account, My Ads, Logout විතරයි පේන්නේ; Admin Dashboard (PIN) button එක නැහැ.   
+Screenshot 2026-12-18 122054.png
+
+ඒකට ප්‍රධාන හේතුව: ඔබේ live GitHub Pages site එක (uvindu26.github.io/Pariganaca.lk/) තාම පරණ index.html එකෙන් run වෙනවා (merge කරපු code එක push/deploy වෙලා නැහැ).   
+pariganaca_index_merged.html
++ 1
+
+ඉක්මනින්ම හදාගන්න පියවර
+pariganaca_index_merged.html file එක download කරලා, ඒකේ නම index.html ලෙස වෙනස් කරන්න.   
+pariganaca_index_merged.html
+
+GitHub repo එකේ (uvindu26/Pariganaca.lk) තියෙන පරණ index.html එක replace කරලා Commit changes කරන්න.   
+pariganaca_index_merged.html
++ 1
+
+GitHub Pages build වුණාට පස්සේ uvindu26.github.io/Pariganaca.lk/ open කරලා Ctrl + Shift + R (hard refresh) කරන්න.   
+Screenshot 2026-12-18 122054.png
+
+Avatar (U) click කළාම 🛡️ Admin Dashboard (PIN) පේන්න ඕනේ.   
+pariganaca_index_merged.html
++ 1
+
+තවමත් පේන්නේ නැත්නම් (Quick Check)
+Wrong branch / folder: Settings → Pages එකේ publish වෙන්නේ main root ද, docs/ ද කියලා බලන්න.
+
+Verify merge: Live page එකේ View Source (Ctrl + U) කරලා adminPinModal තියෙනවද බලන්න.   
+pariganaca_index_merged.html
++ 1
+
 
 Limit reached. Resets 1:05 PM
 Limit reached · Resets 1:05 PM
